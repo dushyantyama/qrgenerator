@@ -6,9 +6,10 @@ import LoveTemplate from './templates/LoveTemplate'
 import BirthdayTemplate from './templates/BirthdayTemplate'
 import GraduationTemplate from './templates/GraduationTemplate'
 import GarbaTemplate from './templates/GarbaTemplate'
+import NormalTemplate from './templates/NormalTemplate'
 import '../styles/QRCodeGenerator.css'
 
-type TemplateType = 'marriage' | 'love' | 'birthday' | 'graduation' | 'garba'
+type TemplateType = 'marriage' | 'love' | 'birthday' | 'graduation' | 'garba' | 'normal'
 
 interface QRData {
   text: string
@@ -17,7 +18,7 @@ interface QRData {
 
 const QRCodeGenerator = () => {
   const [text, setText] = useState('')
-  const [template, setTemplate] = useState<TemplateType>('love')
+  const [template, setTemplate] = useState<TemplateType>('normal')
   const [qrData, setQrData] = useState<QRData | null>(null)
   const qrRef = useRef<HTMLDivElement>(null)
 
@@ -51,6 +52,7 @@ const QRCodeGenerator = () => {
     birthday: BirthdayTemplate,
     graduation: GraduationTemplate,
     garba: GarbaTemplate,
+    normal: NormalTemplate,
   }
 
   const SelectedTemplate = qrData ? templates[qrData.template] : null
@@ -83,6 +85,7 @@ const QRCodeGenerator = () => {
                 value={template}
                 onChange={(e) => setTemplate(e.target.value as TemplateType)}
               >
+                <option value="normal">📋 Normal QR</option>
                 <option value="love">💕 Love QR</option>
                 <option value="marriage">💍 Marriage QR</option>
                 <option value="birthday">🎂 Birthday QR</option>
